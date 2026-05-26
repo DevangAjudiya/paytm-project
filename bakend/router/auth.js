@@ -45,6 +45,11 @@ authrouter.post("/signup",async(req,res)=>{
     const token = JWT.sign({
         userid
     },JWT_SECRET);
+    
+    await Account.create({
+        userId: userid,
+        balance: 1 + Math.random() * 10000
+    })
 
     res.json({
         massage : "user createad successfully",
