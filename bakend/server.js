@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import { connection } from "./service/db.js";
 import userrouter from "./router/user.js";
 import authrouter from "./router/auth.js";
+import accountrouter from "./router/account.js";
 dotenv.config();
 const port = 8080 ;
 
@@ -17,7 +18,7 @@ connection();
 
 app.use("/api/v1/auth",authrouter);
 app.use("/api/v1/user",userrouter);
-
+app.use("/api/v1/account",accountrouter);
 
 
 
