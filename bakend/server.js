@@ -5,8 +5,9 @@ import dotenv from "dotenv";
 import { connection } from "./service/db.js";
 import userrouter from "./router/user.js";
 import authrouter from "./router/auth.js";
-const port = process.env.PORT || 8080;
 dotenv.config();
+const port = 8080 ;
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -14,8 +15,8 @@ app.use(express.json());
 connection();
 
 
-app.use("/api/v1",authrouter);
-app.use("/api/v1",userrouter);
+app.use("/api/v1/auth",authrouter);
+app.use("/api/v1/user",userrouter);
 
 
 
