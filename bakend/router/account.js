@@ -32,9 +32,10 @@ accountrouter.get('/balance', authmiddleware, async (req, res) => {
 });
 
 accountrouter.post('/transfer', authmiddleware, async (req, res) => {
-    const { amount, toid } = req.body;
+    const { toid, amount } = req.body;
     const transferAmount = Number(amount);
-
+    console.log(toid, transferAmount,req.userid)
+    try {
     if (!toid || Number.isNaN(transferAmount) || transferAmount <= 0) {
         return res.status(400).json({ message: 'Invalid transfer request' });
     }
@@ -44,7 +45,7 @@ accountrouter.post('/transfer', authmiddleware, async (req, res) => {
     try {
         session.startTransaction();
 
-        const fromAccount = await accountmodel.findOne({ user: req.userid }).session(session);
+        const fromAccount = await accountmodel.findOne({ userid: req.userid }).session(session);
         if (!fromAccount) {
             await session.abortTransaction();
             return res.status(404).json({
@@ -62,13 +63,17 @@ accountrouter.post('/transfer', authmiddleware, async (req, res) => {
         const toAccount = await accountmodel.findOne({
             $or: [
                 { _id: toid },
-                { user: toid }
+                { userid: toid }
             ]
         }).session(session);
 
         if (!toAccount) {
             await session.abortTransaction();
             return res.status(404).json({ message: 'Target account not found' });
+        }
+        if (fromAccount.userid.toString() === toAccount.userid.toString()) {
+            await session.abortTransaction();
+            return res.status(400).json({ message: "Cannot transfer to yourself" });
         }
 
         fromAccount.balance -= transferAmount;
@@ -81,10 +86,15 @@ accountrouter.post('/transfer', authmiddleware, async (req, res) => {
         res.json({ message: 'Transaction has been completed' });
     } catch (error) {
         await session.abortTransaction();
+        console.error('Error during transfer:', error);
         res.status(500).json({ message: 'Transfer failed', error: error.message });
     } finally {
         session.endSession();
     }
+} catch (error) {
+    console.error('Error during transfer:', error);
+    res.status(500).json({ message: 'An error occurred', error: error.message });   
+}
 });
 
 export default accountrouter;

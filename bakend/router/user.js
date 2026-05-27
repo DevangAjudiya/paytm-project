@@ -27,8 +27,8 @@ userrouter.put("/", authmiddleware, async (req, res) => {
 })
 
 userrouter.get("/bulk",async (req,res)=>{
-    const filter = req.body.filter ||  "";
-
+    let filter = req.query.filter ||  "";
+    filter = filter.trim();
     const respons = await usermodel.find({
         $or : [{
             firstname : {

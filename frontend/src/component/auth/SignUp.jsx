@@ -5,8 +5,8 @@ export default function SignUp() {
     const navigate = useNavigate();
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
+    const [firstname, setFirstName] = useState("");
+    const [lastname, setLastName] = useState("");
     const [error, setError] = useState("");
 
     const handleSignUp = async () => {
@@ -16,7 +16,7 @@ export default function SignUp() {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ username, password, firstName, lastName })
+                body: JSON.stringify({ username, password, firstname, lastname })
             });
 
             const resdata = await res.json();
@@ -39,14 +39,14 @@ export default function SignUp() {
                 <h1 className="text-2xl font-bold mb-4">Sign Up</h1>
                 {error && <div className="text-red-500 mb-4">{error}</div>}
                 <input                                             
-                    value={firstName}
+                    value={firstname}
                     onChange={(e) => setFirstName(e.target.value)}
                     type="text"
                     placeholder="First Name"
                     className="w-full p-2 mb-4 border rounded"
                 />
                 <input
-                    value={lastName}
+                    value={lastname}
                     onChange={(e) => setLastName(e.target.value)}
                     type="text"
                     placeholder="Last Name"

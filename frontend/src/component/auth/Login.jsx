@@ -22,7 +22,7 @@ export default function Login(){
             })
             })
             const resdata = await res.json();
-            if(resdata.message != "user sign in successfully"){
+            if(!res.ok){
                 setError(resdata.message);
             }
             else{ 
