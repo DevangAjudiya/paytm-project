@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import usermodel from "./user";
+import usermodel from "./user.js";
 import express from "express"
 
 const accountSchema = new mongoose.Schema({

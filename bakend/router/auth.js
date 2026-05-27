@@ -3,6 +3,7 @@ import express from "express"
 import usermodel from "../model/user.js"
 import JWT from "jsonwebtoken"
 import * as z from "zod"
+import accountmodel from "../model/account.js";
 import JWT_SECRET from "../config.js"
 const authrouter = express.Router();
 
@@ -19,7 +20,7 @@ authrouter.post("/signup",async(req,res)=>{
     const {success} = userschema.safeParse(req.body);
     if(!success){
         return res.json({
-                     massage : "Email already taken / Incorrect input"
+                     message : "Email already taken / Incorrect input"
                 })
     }
     
@@ -29,7 +30,7 @@ authrouter.post("/signup",async(req,res)=>{
     })
     if(user){
         return res.json({
-            massage : "user already exist"
+            message : "user already exist"
         })
     }
 
@@ -46,14 +47,14 @@ authrouter.post("/signup",async(req,res)=>{
         userid
     },JWT_SECRET);
     
-    await Account.create({
-        userId: userid,
-        balance: 1 + Math.random() * 10000
+    await accountmodel.create({
+        userid: userid,
+       balance: 1 + Math.random() * 10000
     })
 
     res.json({
-        massage : "user createad successfully",
-        token : "barear " + token
+        message : "user createad successfully",
+        token : "Bearer " + token
     })
 })
 
@@ -67,7 +68,7 @@ authrouter.post("/signin",async(req,res)=>{
     const {success} = signinbody.safeParse(body);
     if(!success){
         return res.json({
-            massage : "give vallid input"
+            message : "give vallid input"
         })
     }
 
@@ -77,7 +78,7 @@ authrouter.post("/signin",async(req,res)=>{
 
     if(existuser.password != body.password){
         return res.json({
-            massage : "password is invalid"
+            message : "password is invalid"
         })
     }
     if(existuser){
@@ -86,8 +87,8 @@ authrouter.post("/signin",async(req,res)=>{
         },JWT_SECRET);
 
         res.json({
-            massage : "user sign in successfully",
-            token : `barear ${token}`
+            message : "user sign in successfully",
+            token : `Bearer ${token}`
         })
         return;
     }
