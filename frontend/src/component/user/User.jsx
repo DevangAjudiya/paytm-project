@@ -1,14 +1,9 @@
-import { useEffect, useState } from "react";
-
+import { useEffect, useState, useContext } from "react"
+import { BalanceContext } from "./BalanceProvider";
 export default function Users() {
     const [users, setUsers] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [dpop, setDpop] = useState(null);
-
-
-
-    console.log("dpop", dpop, users);
-
 
     useEffect(() => {
         const fetchUsers = async () => {
@@ -78,6 +73,7 @@ function User({ user, dpop, setDpop }) {
 
 function Paybox({ user, setDpop }) {
     const [amount, setAmount] = useState("");
+    const { setbalance } = useContext(BalanceContext);
 
     const handalpay = async (userid) => {
         const respons = await fetch("http://localhost:8080/api/v1/account/transfer", {
@@ -95,6 +91,7 @@ function Paybox({ user, setDpop }) {
             alert("Transaction failed")
         } else {
             alert("Transaction has been completed")
+            setbalance(prev => prev - Number(amount))
             setDpop(null)
         }
 

@@ -42,7 +42,8 @@ userrouter.get("/bulk",async (req,res)=>{
     })
 
     res.json({
-        user : respons.map(user =>({
+        user : respons.map(user =>(
+            {
             username :user.username,
             firstName : user.firstname,
             lastName : user.lastname,

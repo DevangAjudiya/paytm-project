@@ -1,14 +1,16 @@
-import React from 'react';
-import { useNavigate } from "react-router-dom";
-import DesNevbar from '../lib/DesNevbar';
-import Balance from './Balance';
-import User from './User';
+
+import DesNevbar from "../lib/DesNevbar";
+import Balance from "./Balance";
+import User from "./User";
+import BalanceProvider from "./BalanceProvider";
 export default function Userdesk() {
-    return (
-        <>
-            <DesNevbar/>
-            <Balance/>
-            <User/>
-        </>
-    )
+  return (
+    <>
+      <DesNevbar />
+      <BalanceProvider>
+        <Balance />
+        <User />
+      </BalanceProvider>
+    </>
+  );
 }
